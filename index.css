@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Outfit:wght@200;300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    --background: 228 20% 4%;
+    --foreground: 210 40% 92%;
+
+    --card: 228 18% 7%;
+    --card-foreground: 210 40% 92%;
+
+    --popover: 228 18% 7%;
+    --popover-foreground: 210 40% 92%;
+
+    --primary: 217 80% 46%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 228 14% 11%;
+    --secondary-foreground: 210 40% 85%;
+
+    --muted: 228 12% 14%;
+    --muted-foreground: 215 15% 48%;
+
+    --accent: 199 100% 52%;
+    --accent-foreground: 228 20% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 228 12% 12%;
+    --input: 228 12% 12%;
+    --ring: 217 80% 46%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 228 18% 5%;
+    --sidebar-foreground: 210 40% 85%;
+    --sidebar-primary: 217 80% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 228 14% 11%;
+    --sidebar-accent-foreground: 210 40% 85%;
+    --sidebar-border: 228 12% 12%;
+    --sidebar-ring: 217 80% 46%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    cursor: none !important;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  ::selection {
+    background: hsl(217 80% 46% / 0.3);
+    color: hsl(0 0% 100%);
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 30px hsl(217 80% 46% / 0.6), 0 0 80px hsl(217 80% 46% / 0.2);
+  }
+
+  .text-glow-accent {
+    text-shadow: 0 0 25px hsl(199 100% 52% / 0.5), 0 0 70px hsl(199 100% 52% / 0.2);
+  }
+
+  .box-glow {
+    box-shadow: 0 0 40px hsl(217 80% 46% / 0.3), 0 0 80px hsl(217 80% 46% / 0.1);
+  }
+
+  .box-glow-accent {
+    box-shadow: 0 0 30px hsl(199 100% 52% / 0.2);
+  }
+
+  .gradient-neural {
+    background: linear-gradient(135deg, hsl(217 80% 46% / 0.12), hsl(199 100% 52% / 0.06));
+  }
+
+  .neural-grid {
+    background-image:
+      linear-gradient(hsl(217 80% 46% / 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(217 80% 46% / 0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .glass-card {
+    @apply bg-card/50 backdrop-blur-2xl border border-border/40;
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      110deg,
+      transparent 33%,
+      hsl(217 80% 46% / 0.08) 50%,
+      transparent 67%
+    );
+    background-size: 300% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(1deg); }
+}
+
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 0; }
+  100% { transform: scale(0.8); opacity: 0; }
+}
